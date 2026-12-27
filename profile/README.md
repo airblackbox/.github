@@ -17,7 +17,7 @@ pip install air-blackbox
 air-blackbox comply --scan . -v
 ```
 
-A full scan runs 58 checks: 39 against EU AI Act Articles 9, 10, 11, 12, 14 and 15, plus GDPR, bias/fairness, and US state AI law — Colorado SB 26-189, Illinois HB 3773, California FEHA ADS rules, NYC LL144. An ISO 42001 and NIST AI RMF crosswalk ships as an importable mapping.
+A full scan runs up to 56 checks: 39 against EU AI Act Articles 9, 10, 11, 12, 14 and 15, plus GDPR, bias/fairness, and US state AI law — Colorado SB 26-189, Illinois HB 3773, California FEHA ADS rules, NYC LL144. An ISO 42001 and NIST AI RMF crosswalk ships as an importable mapping.
 
 *This is not a certified compliance test. The checks are heuristic static detectors and a starting point for finding gaps.*
 
@@ -47,7 +47,6 @@ air-blackbox export --format evidence   # self-verifying ZIP with a standalone v
 | `air-blackbox-mcp` | Standalone MCP server for Claude Desktop, Cursor, and Claude Code. Run with `python -m air_blackbox_mcp`; supports both MCP SDK generations (1.x and 2.x) |
 | Hosted connector | `mcp.airblackbox.ai` — governance inside claude.ai itself: covenant-gated actions, per-tenant chains, and public-key-signed `.air-evidence` bundles |
 | `air-gate` | Pre-execution human-in-the-loop gating with Slack approvals |
-| `air-platform` | Docker Compose full stack: gateway, OTel collector, Jaeger, MinIO prompt vault |
 | `compliance-action` | GitHub Action running the standalone `air-compliance` scanner on every PR |
 
 ## Why the cryptography matters
@@ -69,8 +68,8 @@ Trust layers for LangChain, CrewAI, the OpenAI SDK, Anthropic Claude Agent SDK, 
 ## Full stack
 
 ```bash
-git clone https://github.com/airblackbox/air-platform.git
-cd air-platform && make up    # first run pulls four images and builds the collector
+git clone https://github.com/airblackbox/airblackbox.git
+cd airblackbox && make up    # gateway, collector, Jaeger and prompt vault; the first run builds two images
 ```
 
 ## Links
